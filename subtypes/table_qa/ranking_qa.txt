@@ -1,0 +1,11 @@
+Common shortest paths:
+S1 locate_evidence: align the candidate set, ranking field, and ranking direction to candidate values.
+S2 sort_candidates: rank or select candidates according to the question.
+
+Step outputs:
+- locate_evidence: candidate_items, evidence_values.
+- sort_candidates: operation_result.
+
+Minimal rule:
+Use sort_candidates only for highest, lowest, largest, smallest, earliest, latest, first, last, or explicit ranking questions.
+If only one candidate is already grounded, do not sort.

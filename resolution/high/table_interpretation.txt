@@ -1,0 +1,1 @@
+Resolution note: Use exact headers, cells, and local semantic evidence when visible.

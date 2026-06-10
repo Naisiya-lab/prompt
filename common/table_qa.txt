@@ -1,0 +1,12 @@
+Core objective:
+Answer the table question by grounding the required evidence and applying only the necessary table operation.
+
+Allowed ops:
+locate_evidence, filter_rows, filter_columns, link_evidence, extract_value, compare_values, sort_candidates, count_items, aggregate_values
+
+Common requirements:
+1. Preserve question constraints such as entity, time, condition, unit, comparison target, and output format.
+2. Align question terms to table headers, rows, and cells before answering.
+3. Use only answer-critical evidence and intermediate results.
+4. Do not introduce new evidence in final_answer.
+5. Mark the result as uncertain if evidence is missing, ambiguous, or unreadable.

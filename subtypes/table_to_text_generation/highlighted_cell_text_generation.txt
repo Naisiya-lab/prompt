@@ -1,0 +1,17 @@
+Common shortest paths:
+S1 select_relevant_facts: select the highlighted cells and directly related table facts needed for the description.
+S2 order_facts: arrange the selected facts in a natural expression order.
+S3 generate_text: generate faithful text using only the ordered facts.
+
+Step outputs:
+- select_relevant_facts: selected_facts.
+- order_facts: ordered_facts.
+- generate_text: text_result.
+
+Answer constraints:
+- Use only highlighted cells and their immediate row/column headers.
+- Do not invent fields that are not visible in the highlighted row or highlighted cells.
+- Do not list more than five selected facts.
+- If the highlighted cells identify one row, selected_facts should contain only the answer-critical row values.
+- final_json must be exactly {"answer":"<one sentence>"}.
+- Do not output a generic table summary when the question asks for highlighted-cell description.

@@ -1,0 +1,15 @@
+Core objective:
+Solve the numerical table problem by explicitly grounding the target, variables, values, units, formula, and result.
+
+Allowed ops:
+identify_target_value, identify_variables, bind_variable_to_value, normalize_unit, derive_formula, compute, compare_values, sort_candidates, select_answer, verify_result
+
+Common requirements:
+1. Preserve the target quantity, variables, time range, unit, value scope, and output format.
+2. Bind each variable to its table-supported value before computing.
+3. Do not compute from ungrounded or ambiguous values.
+4. Keep formulas, units, signs, percentages, decimals, and time ranges explicit.
+5. Do not introduce outside knowledge unless it is given in the input context.
+6. Mark the result as uncertain if any required value, unit, or formula is missing or unreadable.
+7. Minimal rule: For simple arithmetic where the target and variables are explicit in the question, use only the needed steps among identify_target_value, identify_variables, bind_variable_to_value, derive_formula, and compute.
+8. Do not add compare_values, sort_candidates, select_answer, or verify_result unless they are required by the question.

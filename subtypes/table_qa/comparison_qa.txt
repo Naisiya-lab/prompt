@@ -1,0 +1,10 @@
+Common shortest paths:
+S1 locate_evidence: align the compared items and compared field to their table values.
+S2 compare_values: compare the located values.
+
+Step outputs:
+- locate_evidence: compared_items, evidence_values.
+- compare_values: operation_result.
+
+Minimal rule:
+Use compare_values only when the question asks for larger, smaller, more, less, equal, difference in choice, or other explicit comparison.

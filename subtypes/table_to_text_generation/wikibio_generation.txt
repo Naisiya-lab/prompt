@@ -1,0 +1,11 @@
+Common shortest paths:
+S1 select_relevant_facts: select biography-critical facts about the person from the table.
+S2 group_facts: group selected facts by role, background, career, and achievements when available.
+S3 order_facts: arrange the grouped facts in a coherent biographical order.
+S4 generate_text: generate a concise third-person biography using only the ordered facts.
+
+Step outputs:
+- select_relevant_facts: selected_facts.
+- group_facts: fact_groups.
+- order_facts: ordered_facts.
+- generate_text: text_result.

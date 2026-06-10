@@ -1,0 +1,27 @@
+Common shortest paths:
+S1 parse_structure_request:
+Identify the requested cell values or selectors to locate.
+
+S2 determine_indexing_rule:
+Output index_base and whether headers are counted.
+
+S3 identify_grid_layout:
+Output row_count, column_count, header rows, header columns.
+
+S4 assign_cell_positions:
+Resolve only the requested cells:
+cell_value, row_id, column_id, or DOES NOT EXIST.
+
+S5 assemble_structure:
+Return cell position or cell content.
+
+Compression rules:
+- Do not reconstruct the whole table.
+- Do not list unrelated rows, columns, or cells.
+- For every requested value, include exactly one final_json item.
+- If a requested value is absent, set "location":"DOES NOT EXIST".
+- Use row_id/column_id only when the value is found.
+- Locate each requested value by direct visual match and nearby row/column anchors; do not infer coordinates from an unsupported global row count.
+- If the table is long, do not claim a total row_count unless it is needed and clearly visible.
+- If a requested value appears multiple times, use the occurrence whose row/column context matches the visible target; otherwise mark status: uncertain.
+- final_json must be a JSON array of objects. Do not use Python tuples; write coordinates as arrays, e.g. {"cell_value":"Towson","row_id":"7","column_id":"2"}.

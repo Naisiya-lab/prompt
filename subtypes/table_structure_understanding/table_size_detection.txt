@@ -1,0 +1,19 @@
+Common shortest paths:
+S1 parse_structure_request:
+Identify whether the task truly asks for table size.
+
+Intent guard:
+- If the question asks for hypothesis judgement, substantiates/opposes classification, or highlighted-cell description, do not force a table-size answer.
+- For hypothesis judgement, use locate_evidence -> compare_values -> aggregate_verdict, then return the requested label in final_json as {"answer":"substantiates"} or {"answer":"opposes"} or {"answer":"not enough evidence"}.
+- For highlighted-cell description, use read_cell_content -> generate_text, then return one concise sentence in final_json as {"answer":"<one sentence>"}.
+- Use the table-size schema only when the question actually asks for row/column count or table dimensions.
+- Do not output {"row_number":...,"column_number":...} for claim judgement, highlighted-cell description, or any semantic instruction.
+
+S2 identify_grid_layout:
+Output row_count, column_count, header_row_count, header_column_count.
+
+S3 determine_indexing_rule:
+Clarify whether header rows/columns are included in the requested size.
+
+S4 assemble_structure:
+Return table_size = rows × columns.

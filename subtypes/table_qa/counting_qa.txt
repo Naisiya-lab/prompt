@@ -1,0 +1,11 @@
+Common shortest paths:
+S1 locate_evidence: align the counted target and counting constraints to candidate items.
+S2 count_items: count the candidate items according to the constraints.
+
+Step outputs:
+- locate_evidence: candidate_items, evidence_values.
+- count_items: operation_result.
+
+Minimal rule:
+Use count_items only when the final answer is a number of items.
+Do not use count_items for questions asking what, who, which, where, or abbreviation.

@@ -1,0 +1,27 @@
+Common shortest paths:
+S1 locate_semantic_units: locate the target entities, attributes, and relation-bearing evidence.
+S2 extract_relation: extract the table-supported relation from the located evidence.
+
+Step outputs:
+- locate_semantic_units: target_units, semantic_context.
+- extract_relation: supported_relations, excluded_near_misses, relation_result.
+
+Answer constraints:
+- Always keep final_json.answer as a JSON list of relation names.
+- If the question says more than one relation may be correct, test each supported relation-bearing interpretation before final_json.
+- Include every candidate relation that is directly supported by the highlighted column pair.
+- Do not stop after the first plausible relation when the evidence supports multiple labels.
+- Copy relation names verbatim from the candidate list.
+- In S2 result, explicitly write `supported_relations = [...]` and `excluded_near_misses = [...]`.
+- Before final_json, check whether the question allows more than one relation. If yes, final_json.answer must equal supported_relations, not only the first relation.
+- If the highlighted column pair is ambiguous, mark status: uncertain rather than silently changing the highlighted columns.
+
+Mandatory S2 result format:
+result: supported_relations = ["RELATION_A", "..."]; excluded_near_misses = ["RELATION_B", "..."]; relation_result = "short evidence-backed reason"
+
+Mandatory Final Answer format:
+answer: ["RELATION_A", "..."]
+final_json: {"answer": ["RELATION_A", "..."]}
+
+Never output a bare string final_json such as `final_json: ["RELATION"]`.
+Never omit `supported_relations`, even when exactly one relation is selected.

@@ -1,0 +1,1 @@
+Resolution note: Use exact highlighted cells, headers, values, and local table evidence when visible.

@@ -1,0 +1,1 @@
+Resolution note: Keep the same step outputs, but evidence_refs may be coarse.

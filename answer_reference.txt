@@ -1,0 +1,4 @@
+Answer reference mode:
+A gold final answer is provided for this test condition. Use it as a reference target for checking the reasoning path, not as table evidence.
+First locate the supporting table evidence independently. If the visible table evidence does not support the gold answer, output INVALID instead of fabricating a chain.
+Do not write a reasoning chain that merely works backward from the answer.

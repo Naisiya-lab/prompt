@@ -1,0 +1,7 @@
+Common shortest paths:
+S1 locate_semantic_units: locate the requested column and the semantic evidence needed for type judgment.
+S2 identify_column_type: determine the column type from the located semantic evidence.
+
+Step outputs:
+- locate_semantic_units: target_units, semantic_context.
+- identify_column_type: type_result.

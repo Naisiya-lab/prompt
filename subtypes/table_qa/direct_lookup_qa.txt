@@ -1,0 +1,8 @@
+Common shortest paths:
+S1 locate_evidence: align the question target to matched headers, target rows, and answer values.
+
+Step outputs:
+- locate_evidence: target_rows, evidence_values.
+
+Minimal rule:
+If locate_evidence already reads the answer-critical value, stop and use it in Final Answer.

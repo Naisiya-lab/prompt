@@ -1,0 +1,55 @@
+Common shortest paths:
+S1 parse_claim_units:
+Split the claim into minimal verifiable units.
+For each unit, preserve:
+- subject/entity
+- target field
+- condition
+- claimed value
+- comparison operator
+- quantity/count
+- time/range
+- negation or degree words
+- verification_type
+
+S2 bind_claim_elements:
+Bind each claim unit to candidate table rows, columns, fields, or infobox entries.
+Output:
+- entity_binding
+- field_binding
+- condition_binding
+- comparison_target_binding
+- unresolved_bindings
+
+S3 locate_evidence:
+Locate the exact or coarse evidence for each bound claim unit.
+Output:
+- evidence_value
+- evidence_field
+- evidence_row_or_entry
+- evidence_refs
+- evidence_readability
+
+S4 compare_claim_to_evidence:
+Compare the claimed value/relation with the evidence.
+Output for each unit:
+- normalized_claim
+- normalized_evidence
+- comparison_result: supported / contradicted / insufficient
+- reason_code:
+  value_match, value_mismatch, missing_field, missing_entity, unreadable_value,
+  wrong_comparison, count_mismatch, negation_mismatch, partial_evidence
+
+S5 check_evidence_coverage:
+Check whether all required claim units have enough evidence.
+Output:
+- covered_units
+- missing_units
+- coverage_status
+
+S6 aggregate_verdict:
+Aggregate sub-verdicts into final label.
+Output:
+- final_label
+- decisive_units
+- final_answer

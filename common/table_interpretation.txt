@@ -1,0 +1,17 @@
+Core objective:
+Ground the required semantic units in the table and produce the requested interpretation.
+
+Allowed ops:
+locate_semantic_units: locate the target mention, column, row, neighboring cells, and relation-bearing context.
+identify_column_type: identify the semantic type of a highlighted or target column.
+resolve_entity_mention: determine the table-specific meaning of a target entity mention.
+link_entity: link a resolved mention to a candidate entity.
+extract_relation: extract the table-supported relation between target columns or entities.
+
+Common requirements:
+1. Use headers, cell values, row context, and neighboring columns as semantic evidence.
+2. Do not use row or column position alone as semantic evidence.
+3. Keep only target-relevant semantic units, entities, and relations.
+4. Mark the result as uncertain if the evidence is ambiguous or unsupported.
+5. For candidate selection tasks, copy the selected candidate or relation exactly as it appears in the question.
+6. Do not expand a single highlighted mention into neighboring row peers unless the question explicitly asks for multiple answers.

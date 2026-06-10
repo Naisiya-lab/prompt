@@ -1,0 +1,18 @@
+Common shortest paths:
+S1 identify_target_value: identify the financial quantity, period, and required answer form.
+S2 identify_variables: identify the financial variables and context constraints needed for the target.
+S3 bind_variable_to_value: bind each variable to its table value, unit, period, and scope.
+S4 normalize_unit: normalize currency units, percentages, signs, decimals, and time periods.
+S5 derive_formula: derive the financial formula or calculation relation.
+S6 compute: compute the result from the normalized variable bindings and formula.
+
+Minimal rule:
+If the required values and formula are obvious, use bind_variable_to_value -> compute only.
+
+Step outputs:
+- identify_target_value: target_value.
+- identify_variables: variables.
+- bind_variable_to_value: variable_bindings.
+- normalize_unit: normalized_values.
+- derive_formula: formula.
+- compute: operation_result.

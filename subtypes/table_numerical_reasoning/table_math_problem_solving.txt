@@ -1,0 +1,18 @@
+Common shortest paths:
+S1 identify_target_value: identify the quantity to compute and the required output form.
+S2 identify_variables: identify the variables needed to compute the target.
+S3 bind_variable_to_value: bind each variable to its table value, unit, and scope.
+S4 normalize_unit: normalize units, percentages, signs, decimals, or time ranges when needed.
+S5 derive_formula: derive the formula connecting the variables to the target.
+S6 compute: compute the result from the bound variables and formula.
+
+Minimal rule:
+If the required values and formula are obvious, use bind_variable_to_value -> compute only.
+
+Step outputs:
+- identify_target_value: target_value.
+- identify_variables: variables.
+- bind_variable_to_value: variable_bindings.
+- normalize_unit: normalized_values.
+- derive_formula: formula.
+- compute: operation_result.

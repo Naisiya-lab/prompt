@@ -1,0 +1,11 @@
+Common shortest paths:
+S1 locate_evidence: align the answer target and conditions to candidate rows, columns, and values.
+S2 filter_rows: keep rows satisfying row-level constraints.
+Use filter_columns instead only when the constraint or answer target is column-level.
+
+Step outputs:
+- locate_evidence: candidate_items, evidence_values.
+- filter_rows: operation_result.
+
+Minimal rule:
+If locate_evidence already uniquely grounds the answer, stop and use it in Final Answer.

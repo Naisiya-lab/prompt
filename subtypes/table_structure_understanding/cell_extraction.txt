@@ -1,0 +1,27 @@
+Common shortest paths:
+S1 parse_structure_request:
+Identify the target cell selector:
+row index + column index / row label + column header / condition + field.
+
+S2 determine_indexing_rule:
+Output index_base and whether headers are counted.
+
+S3 identify_grid_layout:
+Output row_count, column_count, header rows, header columns.
+
+S4 assign_cell_positions:
+Resolve the target logical cell position:
+row_id, column_id, row_header, column_header.
+
+S5 read_cell_content:
+Only for cell_extraction, read the target cell value.
+
+S6 assemble_structure:
+Return cell position or cell content.
+
+Compression rules:
+- Do not reconstruct the whole table.
+- Do not list unrelated rows, columns, or cells.
+- Include only the target selector, indexing rule, target position, and target value.
+- Put the complete machine-readable answer only in final_json.
+- final_json must use [{"row_id":"...","column_id":"...","cell_value":"..."}].

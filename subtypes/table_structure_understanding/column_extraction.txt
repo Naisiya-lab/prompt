@@ -1,0 +1,26 @@
+Common shortest paths:
+S1 parse_structure_request:
+Identify the target column selector:
+column index / column header / condition / field name.
+
+S2 determine_indexing_rule:
+Decide whether headers are counted and whether indexing starts from 0 or 1.
+
+S3 identify_grid_layout:
+Output row_count, column_count, header hierarchy, column anchors.
+
+S4 assign_cell_positions:
+Map the target column to logical column_id and list its cell positions.
+
+S5 read_cell_content:
+Read the content of the cells in the target column when required.
+
+S6 assemble_structure:
+Return the target column structure.
+
+Compression rules:
+- Do not reconstruct the whole table.
+- Do not list non-target columns.
+- In # States, summarize the target column with anchors and answer-critical cells only.
+- Put the complete target column cell_list only in final_json.
+- final_json must use [{"column_id":"...","cell_list":["..."]}].

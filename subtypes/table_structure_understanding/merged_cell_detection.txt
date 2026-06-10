@@ -1,0 +1,26 @@
+Common shortest paths:
+S1 parse_structure_request:
+Identify that the task requires merged/spanning cells.
+
+S2 identify_grid_layout:
+Output base grid row_count and column_count.
+
+S3 resolve_header_hierarchy:
+Check whether merged cells appear in header area or body area.
+
+S4 detect_merged_cells:
+For each merged cell, output:
+- anchor_text
+- owner_position
+- rowspan
+- colspan
+- covered_positions
+
+S5 assemble_structure:
+Return merged-cell structure.
+
+Compression rules:
+- Do not list every normal cell.
+- Do not describe non-merged rows or columns except as anchors for merged cells.
+- final_json must be a compact array of merged regions:
+  [{"top_left":[r,c],"bottom_right":[r,c],"row_span":n,"column_span":m}]

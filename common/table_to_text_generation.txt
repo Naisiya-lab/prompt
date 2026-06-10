@@ -1,0 +1,27 @@
+Core objective:
+Generate faithful text from table-grounded facts with the shortest valid reasoning plan.
+
+Allowed ops:
+select_relevant_facts, group_facts, order_facts, generate_text
+
+select_relevant_facts must list exact field-value pairs or highlighted row values used for generation.
+Do not write only "all rows" or "relevant facts" without the actual values.
+
+Common requirements:
+1. Use only facts supported by the table or highlighted cells.
+2. Do not introduce outside knowledge or unsupported background information.
+3. Prefer task-relevant facts over complete table coverage.
+4. Preserve important time, entity, attribute, and value constraints.
+5. Keep the generated text concise, coherent, and faithful to selected facts.
+6. Mark the result as uncertain if required facts are missing or unreadable.
+7. Do not list all table facts unless the task explicitly asks for full coverage.
+8. Use group_facts or order_facts only when they help organize multiple facts; skip them when selected_facts can directly support the final text.
+9. For highlighted-cell generation, selected_facts must contain only highlighted cells plus immediate row/column headers.
+10. For highlighted-cell generation, keep selected_facts to at most five answer-critical facts unless the question explicitly asks for all highlighted cells.
+11. Do not invent or fill common biography/profile fields such as director, producer, writer, country, language, date, or award unless those exact fields are visible and selected.
+12. If the highlighted region identifies one row, generate one sentence about that row. Do not expand it into a full table summary.
+
+Final Answer requirements:
+- answer must be the generated text only.
+- final_json must be {"answer":"<generated text>"}.
+- Do not put selected_facts, table rows, or markdown tables inside final_json.

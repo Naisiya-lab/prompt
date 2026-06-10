@@ -1,0 +1,29 @@
+Core objective:
+Verify whether the claim is supported, contradicted, or not verifiable by the table.
+The reasoning must first bind claim elements to table rows/columns/fields, then compare each claim unit with table evidence.
+The final answer must use the label requested by the user question.
+If the question asks for entailed/refuted, map supported -> entailed and contradicted -> refuted.
+If evidence is insufficient and the question does not allow neutral/insufficient, choose the closest allowed label only when the table evidence clearly supports or contradicts the claim; otherwise use neutral only if it is allowed by the question.
+
+Allowed ops:
+parse_claim_units,bind_claim_elements,locate_evidence,compare_claim_to_evidence,check_evidence_coverage,aggregate_verdict.
+
+Common requirements:
+1. Preserve all claim constraints from the input only:
+   entity, field, time, condition, comparison target, quantity, negation, degree words.
+2. Each sub-claim must include a verification_type:
+   existence, equality, comparison, ranking, count, temporal/order, negation, aggregation.
+3. Do not judge before binding claim elements to table rows/columns/fields.
+4. Each judgment must be based on explicit table evidence or marked as insufficient.
+5. Use one unified comparison op. Do not choose support/refute/insufficient as an op before comparison.
+6. Final verdict rule:
+   - if any sub-claim is contradicted -> contradiction/refuted
+   - else if any required evidence is missing or unreadable -> insufficient/not enough info
+   - else -> supported/entailed
+
+Final Answer requirements:
+- answer must be one normalized final label only.
+- For TabFact-style questions, answer must be exactly entailed or refuted.
+- For three-way NLI questions, answer must be exactly entailed, refuted, or neutral.
+- Do not write supported, contradicted, contradiction, insufficient, or not verifiable in answer unless the user question explicitly asks for those labels.
+- final_json must be exactly {"answer": "<same label as answer>"}.

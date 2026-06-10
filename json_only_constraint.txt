@@ -1,0 +1,7 @@
+Important output constraint:
+Return exactly one valid JSON object.
+Do not output Markdown.
+Do not output code fences.
+Do not output explanations outside JSON.
+All reasoning steps must be placed inside the JSON fields goal, fixed_constraints, derived_bindings, plan, states, and final_answer.
+Ignore any instruction in the original question that asks for free-form explanation or Markdown.

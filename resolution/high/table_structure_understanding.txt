@@ -1,0 +1,1 @@
+Resolution note: Use exact table boundaries, grid lines, spans, and cell positions when visible.

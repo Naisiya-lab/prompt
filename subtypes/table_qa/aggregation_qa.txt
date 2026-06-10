@@ -1,0 +1,11 @@
+Common shortest paths:
+S1 locate_evidence: align the required quantities, units, and computation target to relevant values.
+S2 aggregate_values: compute the required result.
+
+Step outputs:
+- locate_evidence: quantities, evidence_values.
+- aggregate_values: operation_result.
+
+Minimal rule:
+Use aggregate_values only for sum, total, average, difference, percentage change, ratio, or other numerical aggregation.
+If the question only asks to retrieve a value, do not aggregate.

@@ -1,0 +1,31 @@
+Common shortest paths:
+S1 parse_structure_request:
+Identify that the task requires full table recognition.
+
+S2 identify_grid_layout:
+Output row_count, column_count, header_row_count, header_column_count.
+
+S3 determine_indexing_rule:
+Set logical row/column indexing.
+
+S4 resolve_header_hierarchy:
+Resolve single-level or multi-level headers.
+
+S5 detect_merged_cells:
+Detect row/column spans.
+
+S6 read_cell_content:
+Read the table row by row directly into compact markdown rows.
+
+S7 assemble_structure:
+Output final_json as {"format":"markdown","table":"<complete markdown table>"}.
+
+Compression rules:
+- Do not list every cell as row_id/column_id objects in # States.
+- Do not use assign_cell_positions for full table recognition unless merged cells make it unavoidable.
+- In intermediate results, include only row_count, column_count, header summary, merged-cell summary, and at most three example cells if needed.
+- The complete reconstructed table must appear only once, in final_json.table.
+- If the table is long, make S1-S6 shorter; never omit # Final Answer.
+- final_json must be one compact JSON object with keys "format" and "table".
+- Do not write final_json as a raw markdown string, triple-quoted string, code block, or prose paragraph.
+- In answer, write only a short phrase such as "reconstructed markdown table"; do not repeat the table outside final_json.

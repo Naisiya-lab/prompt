@@ -1,0 +1,19 @@
+Common shortest paths:
+S1 locate_semantic_units: locate the target mention and its table context.
+S2 resolve_entity_mention: determine the table-specific meaning of the mention.
+S3 link_entity: link the resolved mention to the target entity.
+
+Step outputs:
+- locate_semantic_units: target_units, semantic_context.
+- resolve_entity_mention: resolved_mentions.
+- link_entity: linked_entities.
+
+Answer constraints:
+- Unless the question explicitly asks for multiple entities, return exactly one candidate.
+- Copy the selected candidate string verbatim from the candidate list, including angle brackets and slash-separated fields.
+- If candidates are written as <name / description / type>, final_json.answer must be the full copied candidate string, not only the entity name, even if the question says "entity name".
+- The answer line may contain a short raw name, but final_json.answer must contain the full copied candidate.
+- Do not return neighboring row entities, teammates, opponents, column peers, or other candidates that are only context.
+- final_json must be exactly {"answer":"<copied candidate>"} for a single-entity question.
+- If the highlighted mention is ambiguous, choose the candidate best supported by table context and mark status: uncertain.
+- Before writing final_json, compare the final_json string against the candidate list; if it is not an exact substring of the candidate list, rewrite it as the exact copied candidate.

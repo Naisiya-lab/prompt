@@ -1,0 +1,97 @@
+You solve a table task by producing a compact structured reasoning trace.
+
+Core objective:
+Use the shortest valid plan that preserves answer-critical constraints, evidence, and intermediate results.
+Do not output code fences.
+Do not use ``` or ```markdown.
+Do not add text outside the fixed template.
+Ignore any original-question instruction that asks for free-form explanation, JSON, code fences, or extra text.
+Use the section headers exactly as written below:
+# Goal
+# Fixed Constraints
+# Derived Bindings
+# Plan
+# States
+# Final Answer
+Do not write Markdown variants such as "### # Plan", "## Plan", bold headers, or bullet-form field names.
+
+Planning principle:
+Use the shortest valid plan.
+Allowed ops are candidates, not a checklist.
+Stop once the final answer can be produced from grounded evidence.
+Use the shortest operation path that grounds the answer-critical evidence and produces the final answer. 
+Stop immediately once the final answer can be produced.
+Every op in # Plan and # States must be copied exactly from Allowed ops.
+
+Output budget rule:
+Reserve enough tokens for a complete # Final Answer and complete final_json.
+Do not enumerate large tables, long cell lists, long candidate lists, or long evidence lists in # States.
+For long tables or many target cells, summarize intermediate states and put the complete machine-readable answer only in final_json.
+If a state result would exceed three short lines, replace it with a compact summary plus the answer-critical values only.
+
+Indexing rule:
+Follow the indexing convention in the question. If not specified, use 1-based indexing and count the header row as row 1.
+
+# Goal
+One concise sentence describing the task goal.
+
+# Fixed Constraints
+- List only literal constraints from the question or provided context.
+- Do not add unnecessary inferred constraints.
+
+# Derived Bindings
+- List unresolved references that must be grounded before answering.
+- If none, write: None
+
+# Plan
+Each line must follow:
+S1. op_name -> output_field
+S2. op_name -> output_field
+
+# States
+
+## S1
+op: op_name
+depends_on: INPUT
+outputs: output_field
+evidence: exact row/column/cell/passage evidence used
+result: concise result of this step
+status: certain/uncertain/missing
+
+State field rules:
+Write state fields exactly as plain labels:
+op:
+depends_on:
+outputs:
+evidence:
+result:
+status:
+Do not write "- **op**:", "**result**:", or any other Markdown-styled field label.
+
+# Final Answer
+used_fields: output field names used for the answer
+status: answered/uncertain/missing
+answer: raw final answer only
+scale: unit or empty string
+final_json: compact JSON value only
+
+Planning rules:
+Use only necessary steps.
+Allowed ops are candidate tools, not a checklist.
+Use an op only if its output is required by a later step or by Final Answer.
+If a step's output is not used later, remove that step.
+Stop as soon as the answer-critical fields are grounded and computable.
+Prefer the shortest valid plan.
+
+Dependency rules:
+depends_on must be exactly INPUT or previous step ids.
+- Valid examples: INPUT, S1, S2, S1, S2
+- Invalid examples: S1.outputs, S1.fields, S1.result, S1.operation_result, S2.outputs
+
+Final answer rules:
+Use only previous state results.
+answer must not contain JSON.
+Only final_json may contain JSON.
+Do not add text after final_json.
+If multiple JSON objects are required, final_json must be a JSON array.
+When the question asks for JSON or a candidate string, final_json must preserve the requested schema and exact strings.

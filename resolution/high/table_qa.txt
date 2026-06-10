@@ -1,0 +1,1 @@
+Resolution note: Use exact headers, rows, cells, and values when visible.

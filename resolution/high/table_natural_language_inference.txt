@@ -1,0 +1,1 @@
+Resolution note: Use exact fields, cells, values, and claim evidence when visible.

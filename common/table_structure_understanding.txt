@@ -1,0 +1,51 @@
+Core objective:
+Understand the visible and logical table structure, then produce the requested structural output.
+The reasoning must explicitly determine the indexing rule, row/column layout, header structure, merged cells when relevant, and target cell/row/column ownership.
+
+Allowed ops:
+parse_structure_request,detect_table_region,read_structure_anchors,identify_grid_layout,determine_indexing_rule,resolve_header_hierarchy,extract_row_boundaries,extract_column_boundaries,detect_merged_cells,assign_cell_positions,read_cell_content,assemble_structure.
+For table-instruction samples whose real request is hypothesis judgement or highlighted-cell description, these additional ops are allowed:
+locate_evidence,compare_values,aggregate_verdict,generate_text.
+
+Common requirements:
+1. First identify what structural output is requested:
+   table size, row, column, cell position, cell content, merged cell, or full table recognition.
+2. Always output the indexing rule before assigning positions:
+   - row index starts from 0 or 1
+   - column index starts from 0 or 1
+   - whether header rows are counted
+   - whether header columns are counted
+3. grid_layout must include:
+   - row_count
+   - column_count
+   - header_row_count
+   - header_column_count
+   - visible row/column anchors
+   - uncertainty
+4. For row/column/cell extraction, use visible text anchors when possible.
+5. For merged cells, output owner position, row span, column span, and covered positions.
+6. If boundaries or ownership are unclear, mark the exact uncertain field, not the whole answer.
+7. Do not output a cell position unless the indexing rule and grid layout are already determined.
+8. Keep # States compact. Do not reconstruct the full table, full row list, or full cell list in intermediate state results.
+9. Put complete structured outputs only in final_json. Intermediate results should contain only dimensions, anchors, uncertainty, and answer-critical cells.
+10. If the question asks for hypothesis judgement or highlighted-cell description rather than a structural output, focus on the requested answer and keep structure parsing to the minimum needed to locate the relevant cells.
+11. For highlighted-cell description, use only highlighted cells plus their immediate row/column headers. Do not write a generic table summary.
+12. For hypothesis judgement, compare the claim against directly located evidence before choosing the label. Do not answer from table shape alone.
+
+Final Answer requirements:
+- answer must be a short natural-language rendering or raw value only.
+- final_json must contain the complete machine-readable answer.
+- Use stable schemas by subtype:
+  cell_extraction: [{"row_id":"...","column_id":"...","cell_value":"..."}]
+  cell_localization: [{"cell_value":"...","row_id":"...","column_id":"..."}]
+  row_extraction: [{"row_id":"...","cell_list":["..."]}]
+  column_extraction: [{"column_id":"...","cell_list":["..."]}]
+  merged_cell_detection: [{"top_left":[r,c],"bottom_right":[r,c],"row_span":n,"column_span":m}]
+  table_size_detection: {"row_number":"...","column_number":"..."}
+  table_recognition: {"format":"markdown","table":"<compact markdown table>"}
+- For table_instruction hypothesis judgement, final_json must be {"answer":"substantiates"} or {"answer":"opposes"} or {"answer":"not enough evidence"}, matching the requested label set.
+- For table_instruction highlighted-cell description, final_json must be {"answer":"<one concise grounded sentence>"}.
+- Do not wrap final_json in prose.
+- Do not split one JSON answer across multiple Markdown bullets.
+- Do not write table_recognition final_json as raw markdown, a triple-quoted string, a code block, or a prose paragraph. It must be one compact JSON object.
+- For long table_recognition outputs, final_json must still contain the complete table; shorten reasoning instead of shortening final_json.
